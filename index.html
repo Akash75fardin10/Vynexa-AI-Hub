@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vynexa AI Hub</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0b1020;
+      color: white;
+      text-align: center;
+    }
+    header {
+      padding: 45px 15px;
+      background: #151d35;
+    }
+    h1 { color: #60a5fa; }
+    input, select {
+      padding: 12px;
+      margin: 8px;
+      border-radius: 8px;
+      border: none;
+    }
+    .tools {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      padding: 30px;
+    }
+    .card {
+      background: #1e293b;
+      padding: 25px;
+      border-radius: 15px;
+      width: 220px;
+    }
+    a {
+      display: inline-block;
+      background: #2563eb;
+      color: white;
+      padding: 10px 18px;
+      border-radius: 8px;
+      text-decoration: none;
+    }
+    a:hover { background: #1d4ed8; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Vynexa AI Hub</h1>
+  <p>All AI Tools in One Place</p>
+  <input id="search" placeholder="Search AI Tools...">
+  <select id="filter">
+    <option value="all">All AI</option>
+    <option value="free">Free</option>
+    <option value="freemium">Free & Paid</option>
+  </select>
+</header>
+
+<h2>Explore AI Tools</h2>
+<div class="tools" id="tools">
+  <div class="card" data-type="freemium">
+    <h3>ChatGPT</h3>
+    <p>AI Chat & Writing</p>
+    <a href="https://chatgpt.com" target="_blank" rel="noopener">Open AI</a>
+  </div>
+
+  <div class="card" data-type="freemium">
+    <h3>Gemini</h3>
+    <p>AI Assistant</p>
+    <a href="https://gemini.google.com" target="_blank" rel="noopener">Open AI</a>
+  </div>
+
+  <div class="card" data-type="freemium">
+    <h3>Claude</h3>
+    <p>Writing & Coding</p>
+    <a href="https://claude.ai" target="_blank" rel="noopener">Open AI</a>
+  </div>
+</div>
+
+<p id="empty" hidden>No matching AI tools found.</p>
+
+<script>
+const search = document.getElementById("search");
+const filter = document.getElementById("filter");
+const cards = document.querySelectorAll(".card");
+const empty = document.getElementById("empty");
+
+function updateTools() {
+  let shown = 0;
+
+  cards.forEach(card => {
+    const matchesName = card.textContent
+      .toLowerCase()
+      .includes(search.value.trim().toLowerCase());
+
+    const matchesType =
+      filter.value === "all" ||
+      filter.value === card.dataset.type;
+
+    const visible = matchesName && matchesType;
+    card.hidden = !visible;
+    card.style.display = visible ? "block" : "none";
+
+    if (visible) shown++;
+  });
+
+  empty.hidden = shown > 0;
+}
+
+search.addEventListener("input", updateTools);
+filter.addEventListener("change", updateTools);
+</script>
+
+</body>
+</html>
